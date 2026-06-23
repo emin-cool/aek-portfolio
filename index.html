@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdullah Emin Kal — Matematik Mühendisi</title>
+  <meta name="description" content="Abdullah Emin Kal — Analitik düşünceli matematik mühendisi. Sarıyer / İstanbul." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper:      #F6F7F5;
+      --paper-2:    #EFF1ED;
+      --ink:        #15191B;
+      --ink-soft:   #5C6562;
+      --teal:       #0E6E6A;
+      --teal-bright:#15A29B;
+      --terra:      #BE5B3D;
+      --terra-soft: #D98C70;
+      --line:       #CBD6D3;
+      --line-soft:  #DCE3E0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Hanken Grotesk', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Blueprint grid — the signature technical-drawing texture */
+    .blueprint {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right,  var(--line-soft) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--line-soft) 1px, transparent 1px);
+      background-size: 28px 28px;
+      -webkit-mask-image: radial-gradient(120% 90% at 70% 0%, #000 35%, transparent 95%);
+              mask-image: radial-gradient(120% 90% at 70% 0%, #000 35%, transparent 95%);
+      opacity: .55;
+    }
+
+    .wrap { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+    /* ---------- type ---------- */
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .serif { font-family: 'Fraunces', Georgia, serif; }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .eyebrow .dot { width: 7px; height: 7px; border: 1.5px solid var(--teal); border-radius: 50%; display: inline-block; }
+
+    /* ---------- nav ---------- */
+    .nav {
+      position: relative; z-index: 5;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 26px 0 0;
+    }
+    .brand { font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 14px; letter-spacing: .08em; }
+    .brand b { color: var(--teal); }
+    .nav-links { display: flex; gap: 38px; align-items: center; }
+    .nav-links a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase;
+      color: var(--ink-soft); text-decoration: none; position: relative; padding: 4px 0;
+      transition: color .2s ease;
+    }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; bottom: -2px; height: 1.5px; width: 0;
+      background: var(--teal); transition: width .25s ease;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-toggle { display: none; }
+
+    /* ---------- hero ---------- */
+    .hero { padding: clamp(80px, 12vh, 128px) 0; display: grid; grid-template-columns: 1.15fr .85fr; gap: 72px; align-items: center; }
+
+    .hero h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(48px, 7vw, 92px);
+      line-height: .96;
+      letter-spacing: -0.02em;
+      margin: 28px 0 0;
+    }
+    .hero h1 .accent { color: var(--terra); }
+    .role {
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic; font-weight: 400;
+      font-size: clamp(20px, 2.4vw, 27px);
+      line-height: 1.3;
+      color: var(--ink);
+      margin-top: 24px;
+    }
+    .role .sep { color: var(--line); margin: 0 10px; font-style: normal; }
+    .pitch { max-width: 52ch; color: var(--ink); opacity: .82; font-size: 18px; line-height: 1.72; margin-top: 24px; }
+
+    /* CTAs */
+    .cta-row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; align-items: center; }
+    .btn {
+      font-family: 'Hanken Grotesk', sans-serif; font-weight: 500; font-size: 15px;
+      padding: 13px 24px; border-radius: 2px; text-decoration: none; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 10px; transition: all .2s ease; border: 1.5px solid transparent;
+    }
+    .btn-primary { background: var(--ink); color: var(--paper); }
+    .btn-primary:hover { background: var(--terra); transform: translateY(-2px); }
+    .btn-primary .arr { transition: transform .2s ease; }
+    .btn-primary:hover .arr { transform: translate(3px,-3px); }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn-ghost:hover { border-color: var(--ink); transform: translateY(-2px); }
+
+    /* socials */
+    .socials { display: flex; gap: 26px; margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line-soft); }
+    .socials a {
+      font-family: 'JetBrains Mono', monospace; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase;
+      color: var(--ink-soft); text-decoration: none; display: inline-flex; align-items: center; gap: 7px; transition: color .2s ease;
+    }
+    .socials a:hover { color: var(--teal); }
+    .socials svg { width: 15px; height: 15px; }
+
+    /* ---------- photo plate ---------- */
+    .plate { position: relative; padding: 14px; }
+    .plate .frame {
+      position: relative; aspect-ratio: 4/5; overflow: hidden; background: var(--paper-2);
+      border: 1px solid var(--line);
+    }
+    .plate .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* placeholder look when no photo */
+    .plate .ph {
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      background:
+        radial-gradient(120% 80% at 50% 0%, #ffffff 0%, var(--paper-2) 70%),
+        repeating-linear-gradient(135deg, transparent 0 11px, rgba(14,110,106,.05) 11px 12px);
+    }
+    .plate .ph .mono-big { font-family: 'Fraunces', serif; font-size: 56px; color: var(--teal); font-weight: 500; }
+    .plate .ph small { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; color: var(--ink-soft); text-transform: uppercase; }
+
+    /* corner ticks */
+    .plate .frame::before, .plate .frame::after,
+    .plate::before, .plate::after { content: ""; position: absolute; width: 14px; height: 14px; z-index: 2; }
+    .plate::before { top: 0; left: 0; border-top: 1.5px solid var(--teal); border-left: 1.5px solid var(--teal); }
+    .plate::after  { top: 0; right: 0; border-top: 1.5px solid var(--teal); border-right: 1.5px solid var(--teal); }
+    .plate .frame::before { bottom: 0; left: 0; border-bottom: 1.5px solid var(--teal); border-left: 1.5px solid var(--teal); }
+    .plate .frame::after  { bottom: 0; right: 0; border-bottom: 1.5px solid var(--teal); border-right: 1.5px solid var(--teal); }
+
+    .plate .cap {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft);
+      margin-top: 12px;
+    }
+    .plate .cap .live { color: var(--teal); display: inline-flex; align-items: center; gap: 6px; }
+    .plate .cap .live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--teal-bright); box-shadow: 0 0 0 3px rgba(21,162,155,.18); }
+
+    /* scale bar — small technical signature near hero foot */
+    .scalebar { display: flex; align-items: flex-end; gap: 0; margin-top: 18px; }
+    .scalebar i { display: block; width: 26px; height: 8px; border: 1px solid var(--line); border-right: none; }
+    .scalebar i:nth-child(odd) { background: var(--line-soft); }
+    .scalebar i:last-child { border-right: 1px solid var(--line); }
+    .scalebar span { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-soft); margin-left: 10px; letter-spacing: .08em; }
+
+    /* ---------- section: hakkımda ---------- */
+    .about { padding: clamp(80px, 11vh, 130px) 0; border-top: 1px solid var(--line-soft); }
+    .about-grid { display: grid; grid-template-columns: 250px 1fr; gap: 64px; align-items: start; }
+
+    .sec-index {
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--teal); display: flex; align-items: center; gap: 10px;
+    }
+    .sec-index .num { color: var(--ink); }
+    .sec-index .of { color: var(--line); }
+    .about-aside .tick { margin-top: 18px; width: 44px; height: 1.5px; background: var(--terra); }
+
+    .about-lead {
+      font-family: 'Fraunces', Georgia, serif; font-weight: 400;
+      font-size: clamp(23px, 3vw, 33px); line-height: 1.34; letter-spacing: -0.01em;
+      color: var(--ink); max-width: 20em;
+    }
+    .about-lead em { font-style: italic; color: var(--terra); }
+    .about-body { margin-top: 22px; max-width: 52ch; color: var(--ink); opacity: .82; font-size: 17px; line-height: 1.72; }
+
+    /* education / meta spec sheet */
+    .spec { margin-top: 52px; border-top: 1px solid var(--line); }
+    .spec-row {
+      display: grid; grid-template-columns: 150px 1fr; gap: 24px;
+      padding: 20px 0; border-bottom: 1px solid var(--line-soft);
+    }
+    .spec-row dt {
+      font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--ink-soft); padding-top: 5px;
+    }
+    .spec-row dd .big { font-family: 'Fraunces', serif; font-size: 21px; font-weight: 500; line-height: 1.2; }
+    .spec-row dd .sub { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--ink-soft); letter-spacing: .04em; margin-top: 5px; }
+    .spec-row dd .plain { font-size: 16px; color: var(--ink); }
+
+    /* scroll reveal */
+    .reveal-up { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .reveal-up.is-in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal-up { opacity: 1; transform: none; transition: none; } }
+
+    /* ---------- focus states (keyboard) ---------- */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--terra);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    /* ---------- load animation ---------- */
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal { opacity: 0; transform: translateY(14px); animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+      @keyframes rise { to { opacity: 1; transform: none; } }
+    }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 860px) {
+      .wrap { padding: 0 22px; }
+      .nav-links { display: none; }
+      .nav-toggle { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-soft); background: none; border: 1px solid var(--line); padding: 8px 12px; border-radius: 2px; }
+      .hero { grid-template-columns: 1fr; gap: 48px; padding: 56px 0 80px; }
+      .plate { max-width: 360px; }
+      .socials { flex-wrap: wrap; gap: 16px 22px; }
+      .about-grid { grid-template-columns: 1fr; gap: 36px; }
+      .about-aside { display: flex; align-items: center; gap: 16px; }
+      .about-aside .tick { margin-top: 0; }
+      .spec-row { grid-template-columns: 120px 1fr; gap: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="blueprint" aria-hidden="true"></div>
+
+  <header class="wrap">
+    <nav class="nav">
+      <div class="brand">A<b>/</b>E<b>/</b>K</div>
+      <div class="nav-links">
+        <a href="#hakkimda">Hakkımda</a>
+        <a href="#deneyim">Deneyim</a>
+        <a href="#projeler">Projeler</a>
+        <a href="#iletisim">İletişim</a>
+      </div>
+      <button class="nav-toggle" aria-label="Menü">MENÜ</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <!-- text column -->
+      <div class="hero-text">
+        <span class="eyebrow reveal" style="animation-delay:.05s">
+          <span class="dot"></span> Matematik Mühendisi — Sarıyer / İstanbul · 41.10°N
+        </span>
+
+        <h1 class="reveal" style="animation-delay:.12s">
+          Abdullah<br />Emin <span class="accent">Kal.</span>
+        </h1>
+
+        <p class="role reveal" style="animation-delay:.2s">
+          Analitik düşünceli matematik mühendisi
+        </p>
+
+        <p class="pitch reveal" style="animation-delay:.28s">
+          Karmaşık problemleri sade ve kullanışlı dijital ürünlere dönüştürüyorum.
+          Matematiğin analitik disiplinini yazılımla birleştiriyor; gönüllü projelerde
+          ekipler kurup süreçleri tasarlıyorum.
+        </p>
+
+        <div class="cta-row reveal" style="animation-delay:.36s">
+          <a href="#projeler" class="btn btn-primary">Projelere göz at <span class="arr">↗</span></a>
+          <a href="#iletisim" class="btn btn-ghost">İletişime geç</a>
+        </div>
+
+        <div class="socials reveal" style="animation-delay:.44s">
+          <a href="https://github.com/emin-cool" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.95 0-1.32.47-2.39 1.24-3.23-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18.77.84 1.23 1.91 1.23 3.23 0 4.62-2.81 5.64-5.49 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5z"/></svg>
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/abdullah-emin-kal-a98881207/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            LinkedIn
+          </a>
+          <a href="mailto:abdullahkal887@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="m3 6 9 6 9-6"/></svg>
+            E-posta
+          </a>
+        </div>
+      </div>
+
+      <!-- photo plate column -->
+      <div class="plate reveal" style="animation-delay:.34s">
+        <div class="cap" style="margin-top:0; margin-bottom:12px;">
+          <span>FIG. 01 — PORTRE</span>
+          <span class="live">AKTİF</span>
+        </div>
+        <div class="frame">
+          <!-- Fotoğrafını eklemek için: bu <div class="ph"> bloğunu silip alttaki img satırını aç -->
+          <div class="ph">
+            <span class="mono-big">AEK</span>
+            <small>Fotoğraf buraya · 4:5</small>
+          </div>
+          <!-- <img src="./assets/portre.jpg" alt="Abdullah Emin Kal" /> -->
+        </div>
+        <div class="cap">
+          <span>A. EMİN KAL</span>
+          <span>EST. 41.10°N · 29.05°E</span>
+        </div>
+        <div class="scalebar">
+          <i></i><i></i><i></i><i></i>
+          <span>0 ——— 100</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== HAKKIMDA ========== -->
+    <section class="about" id="hakkimda">
+      <div class="about-grid">
+        <aside class="about-aside reveal-up">
+          <span class="sec-index">
+            <span class="num">01</span> <span class="of">/ 04</span> — Hakkımda
+          </span>
+          <div class="tick"></div>
+        </aside>
+
+        <div class="about-content">
+          <p class="about-lead reveal-up">
+            Sayıların arkasındaki yapıyı görmeyi seven bir <em>matematik mühendisiyim.</em>
+            Karmaşık problemleri parçalarına ayırıp sade, işe yarar çözümlere dönüştürüyorum.
+          </p>
+          <p class="about-body reveal-up" style="transition-delay:.08s">
+            Teoriyi ekrandaki gerçek ürünlere taşımak en sevdiğim kısım: bir denklemi de,
+            bir arayüzü de aynı titizlikle kuruyorum. Analitik düşünceyi yazılımla birleştirip
+            insanların gerçekten kullandığı şeyler üretmeye çalışıyorum.
+          </p>
+
+          <dl class="spec reveal-up" style="transition-delay:.16s">
+            <div class="spec-row">
+              <dt>Eğitim</dt>
+              <dd>
+                <span class="big">İstanbul Teknik Üniversitesi</span>
+                <span class="sub">Matematik Mühendisliği</span>
+              </dd>
+            </div>
+            <div class="spec-row">
+              <dt>Konum</dt>
+              <dd><span class="plain">Sarıyer / İstanbul · 41.10°N</span></dd>
+            </div>
+            <div class="spec-row">
+              <dt>Odak</dt>
+              <dd><span class="plain">Matematik &amp; yazılım — analitik problem çözme</span></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var els = document.querySelectorAll('.reveal-up');
+      if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+      els.forEach(function (e) { io.observe(e); });
+    })();
+  </script>
+</body>
+</html>

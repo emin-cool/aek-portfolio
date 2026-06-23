@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Tekil metin alanları (Hero, Hakkımda, İletişim vb.) anahtar-değer olarak tutulur.
+model Setting {
+  id    Int    @id @default(autoincrement())
+  key   String @unique
+  value String
+}
+
+// Deneyim & Liderlik — dikey timeline kayıtları
+model Experience {
+  id          Int      @id @default(autoincrement())
+  org         String
+  role        String
+  period      String   @default("")
+  description String   @default("")
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+// Projeler
+model Project {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String   @default("")
+  tech        String   @default("")
+  url         String   @default("")
+  repoUrl     String   @default("")
+  image       String   @default("")
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+}
